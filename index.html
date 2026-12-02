@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Myth or Reality?</title>
+<title>Fact Checker</title>
 <style>
   :root{
     --slate-900:#1f2a44;
@@ -34,13 +34,18 @@
     --font:"Segoe UI","Inter","Helvetica Neue",Arial,system-ui,sans-serif;
   }
   *{box-sizing:border-box}
+  html,body{height:100%}
+  :root{--frame-pad:clamp(8px,2.5vw,24px)}
+  body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:var(--frame-pad)!important;box-sizing:border-box}
   html,body{margin:0;padding:0;background:#eef0fb;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
   button{font-family:inherit}
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 
   /* ---------- App frame ---------- */
   .app{
-    position:relative;max-width:1040px;margin:0 auto;border-radius:24px;overflow:hidden;
+    width:100%;display:flex;flex-direction:column;
+    min-height:calc(100vh - 2 * var(--frame-pad));min-height:calc(100dvh - 2 * var(--frame-pad));
+    position:relative;max-width:1000px;margin:0 auto;border-radius:clamp(12px,2vw,20px);overflow:hidden;
     background:linear-gradient(180deg,#3a4d78 0%,#4f6596 38%,#7d8fe0 72%,#9aa8ef 100%);
     box-shadow:var(--shadow);isolation:isolate;
   }
@@ -218,14 +223,14 @@
 
   /* ---------- End screen ---------- */
   .end{
-    position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:20px;
+    position:absolute;inset:0;z-index:30;display:flex;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;
     background:radial-gradient(ellipse at 50% 35%,rgba(253,227,167,.55),rgba(43,58,94,.82) 70%);
     animation:fadeIn .5s ease
   }
   .end[hidden]{display:none}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
   .end-card{
-    position:relative;width:min(100%,460px);background:#fff;border-radius:26px;padding:28px 26px 26px;text-align:center;
+    position:relative;margin:auto;width:min(100%,460px);background:#fff;border-radius:26px;padding:28px 26px 26px;text-align:center;
     box-shadow:0 24px 60px rgba(20,28,50,.45);animation:cardIn .6s cubic-bezier(.3,1.4,.5,1)
   }
   .coin-wrap{width:150px;height:150px;margin:-100px auto 6px;perspective:600px}
@@ -254,15 +259,133 @@
   .intro .btn{display:block;margin:0 auto;font-size:1.08rem;padding:13px 28px}
 
   /* ---------- Responsive ---------- */
-  @media (max-width:760px){
-    .hud{padding:16px 16px 4px}
-    .stage{grid-template-columns:1fr 1fr;grid-template-areas:"myth reality" "center center";padding:6px 12px 22px;gap:4px 10px;min-height:0}
+  .stage{flex:1}
+  .end:not(.intro){padding-top:90px}
+
+  /* Tablets and small laptops */
+  @media (max-width:900px){
+    .stage{grid-template-columns:minmax(120px,1fr) minmax(280px,420px) minmax(120px,1fr);padding:8px 12px 20px}
+    .chest svg{max-width:170px}
+  }
+
+  /* Phones (portrait) */
+  @media (max-width:640px){
+    .hud{padding:12px 14px 4px;gap:8px}
+    .title .eyebrow{display:none}
+    .title h1{font-size:1.4rem;margin:0}
+    .stats{gap:6px;width:100%;flex-wrap:nowrap}
+    .pill{padding:6px 10px;gap:8px;font-size:.85rem}
+    .pill small{font-size:.6rem}
+    .pill .num{font-size:1rem}
+    .mini-coin{width:22px;height:22px}
+    .sound-btn > span{display:none}
+    .sound-btn{padding:6px 9px;flex:none}
+    .progress{flex:1;min-width:0}
+    .stage{grid-template-columns:1fr 1fr;grid-template-areas:"myth reality" "center center";padding:4px 12px 16px;gap:2px 10px;min-height:0;align-items:start}
     .chest--myth{grid-area:myth}
     .chest--reality{grid-area:reality}
-    .center{grid-area:center;min-height:430px}
-    .chest svg{max-width:130px}
-    .plaque{font-size:.85rem;padding:5px 12px}
-    .progress{min-width:130px}
+    .chest svg{max-width:96px}
+    .plaque{font-size:.78rem;padding:4px 12px;margin-top:-4px;box-shadow:0 3px 0 #a8650a,0 6px 12px rgba(31,42,68,.25)}
+    .chest-count{font-size:.72rem;margin-top:5px;padding:2px 8px}
+    .chest .badge{font-size:.72rem;padding:4px 9px}
+    .center{grid-area:center;min-height:0;padding-top:6px}
+    .hint{font-size:.85rem;margin-bottom:8px}
+    .scroll{width:100%}
+    .rod{height:24px}
+    .rod::before,.rod::after{width:16px;height:30px}
+    .rod::before{left:-6px}
+    .rod::after{right:-6px}
+    .paper-inner{padding:16px 16px 14px}
+    .paper .num-tag{margin-bottom:6px}
+    .statement{font-size:1.05rem}
+    .paper .question{margin-top:8px;font-size:.8rem}
+    .choices{margin-top:14px;gap:10px;width:100%}
+    .choice{padding:13px 8px;font-size:1rem}
+    /* feedback becomes a bottom sheet that always fits the frame */
+    .feedback{position:fixed;top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:calc(100% - 20px);overflow-y:auto;padding:16px 16px 14px}
+    .fb-title{font-size:1.08rem}
+    .fb-icon{width:38px;height:38px}
+    .fb-exp{font-size:.95rem}
+    .fb-statement{font-size:.86rem;margin:4px 0 8px}
+    .fb-foot{flex-wrap:wrap;margin-top:12px}
+    .fb-foot .btn{width:100%}
+    .end{padding:12px}
+    .end-card{padding:22px 18px 20px;border-radius:20px}
+    .end:not(.intro){padding-top:74px}
+    .coin-wrap{width:116px;height:116px;margin-top:-78px}
+    .end h2{font-size:1.4rem}
+    .end-stat b{font-size:1.4rem}
+    .steps li{padding:9px 11px;gap:11px}
+    .step-ic{width:40px;height:40px}
+    .steps span{font-size:.85rem}
+    .intro .lead{font-size:.92rem;margin-bottom:12px}
+  }
+
+  /* Very small phones */
+  @media (max-width:360px){
+    .title h1{font-size:1.25rem}
+    .chest svg{max-width:84px}
+    .statement{font-size:1rem}
+    .pill small{display:none}
+    .intro .eyebrow{display:none}
+    .end{padding:8px}
+    .intro .end-card{padding:16px 14px 16px}
+    .intro .lead{font-size:.85rem;margin-bottom:10px}
+    .steps{gap:7px;margin-bottom:12px}
+    .steps li{padding:8px 10px}
+    .step-ic{width:34px;height:34px}
+    .step-ic svg{width:24px;height:24px}
+    .steps b{font-size:.92rem}
+    .steps span{font-size:.8rem}
+  }
+
+  /* Short screens (phones in landscape, short embeds) */
+  @media (max-height:560px) and (min-width:641px){
+    .hud{padding:10px 18px 2px}
+    .title .eyebrow{display:none}
+    .title h1{font-size:1.35rem}
+    .pill{padding:5px 12px}
+    .stage{padding:2px 14px 10px;align-items:end;min-height:0}
+    .center{min-height:0;padding-top:0;align-self:center}
+    .hint{display:none}
+    .chest svg{max-width:100px}
+    .plaque{font-size:.8rem;padding:4px 12px}
+    .chest-count{display:none}
+    .rod{height:22px}
+    .rod::before,.rod::after{height:28px}
+    .paper-inner{padding:12px 18px 10px}
+    .statement{font-size:1.02rem}
+    .paper .question{display:none}
+    .choices{margin-top:10px}
+    .choice{padding:10px 8px;font-size:.98rem}
+    .feedback{position:fixed;top:10px;bottom:auto;left:0;right:0;margin:0 auto;width:min(560px,calc(100% - 20px));max-height:calc(100% - 20px);overflow-y:auto;padding:14px 18px}
+    .fb-statement{display:none}
+    .end-card{padding:18px 20px}
+    .end:not(.intro){padding-top:46px}
+    .end:not(.intro) .end-card{padding:10px 18px 14px}
+    .coin-wrap{width:80px;height:80px;margin-top:-48px;margin-bottom:2px}
+    #endLead{display:none}
+    .end h2{font-size:1.2rem;margin:0 0 2px}
+    .end .tier{margin:0 0 4px}
+    .end-stats{margin:4px 0 8px}
+    .end-stat{padding:6px 8px}
+    .end-stat b{font-size:1.2rem}
+    .end p.msg{margin:0 0 10px;font-size:.88rem}
+    #btnAgain{padding:9px 20px}
+    .steps{gap:6px;margin-bottom:12px}
+    .steps li{padding:7px 10px}
+    .intro .eyebrow{display:none}
+    .end{padding:8px}
+    .intro .end-card{width:min(100%,700px);padding:12px 18px}
+    .intro h2{font-size:1.3rem;margin:0 0 4px}
+    .intro .lead{font-size:.88rem;margin-bottom:10px}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .steps li{flex-direction:column;align-items:flex-start;gap:4px}
+    .step-ic{width:34px;height:34px}
+    .step-ic svg{width:24px;height:24px}
+    .steps b{font-size:.9rem}
+    .steps span{font-size:.8rem}
+    .intro .btn{padding:10px 24px;font-size:1rem}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -340,8 +463,8 @@
 
   <header class="hud">
     <div class="title">
-      <p class="eyebrow">AI Myth-Buster Treasure Hunt</p>
-      <h1>Myth <span>or</span> Reality?</h1>
+      <p class="eyebrow">AI Myth or Reality Treasure Hunt</p>
+      <h1>Fact <span>Checker</span></h1>
     </div>
     <div class="stats">
       <button class="pill sound-btn" id="btnSound" type="button" aria-pressed="true" aria-label="Sound effects">
@@ -439,7 +562,7 @@
   <!-- Intro / how to play -->
   <section class="end intro" id="intro" aria-labelledby="introTitle">
     <div class="end-card" id="introCard" tabindex="-1">
-      <p class="eyebrow">Welcome, myth-buster</p>
+      <p class="eyebrow">Welcome, fact checker</p>
       <h2 id="introTitle">How to play</h2>
       <p class="lead">Some things people say about AI are myths. Others are reality. Sort <b id="introCount">13</b> scrolls into the right treasure chests.</p>
       <ol class="steps">
@@ -471,7 +594,7 @@
           <circle cx="100" cy="100" r="78" fill="url(#coinFace)"/>
           <circle cx="100" cy="100" r="66" fill="none" stroke="#c97c0f" stroke-width="3" stroke-dasharray="4 6"/>
           <text x="100" y="98" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="46" fill="#9a5a06">AI</text>
-          <text x="100" y="128" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill="#9a5a06">MYTH-BUSTER</text>
+          <text x="100" y="128" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="14" letter-spacing="2" fill="#9a5a06">FACT CHECKER</text>
           <path d="M52 52 Q70 38 92 36" stroke="#fff" stroke-opacity=".7" stroke-width="7" fill="none" stroke-linecap="round"/>
         </svg>
       </div>
@@ -862,7 +985,7 @@
     feedback.hidden = true;
     var total = deck.length, pct = score / total;
     var tier, msg;
-    if (pct === 1){ tier = "Legendary Myth-Buster"; msg = "A perfect haul! You can spot AI myths from a mile away."; }
+    if (pct === 1){ tier = "Legendary Fact Checker"; msg = "A perfect haul! You can spot AI myths from a mile away."; }
     else if (pct >= .75){ tier = "Expert Treasure Hunter"; msg = "Excellent work! You separated fact from fiction like a pro."; }
     else if (pct >= .5){ tier = "Rising Explorer"; msg = "Good effort! Play again to polish your myth-busting skills."; }
     else { tier = "Brave Beginner"; msg = "Every treasure hunter starts somewhere. Play again to collect more coins!"; }
